@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - JPA Demo Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+        nav {
+            background-color: #0056b3;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .hero {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background-color: #ecf0f1;
+            color: #333;
+            border: 2px solid #667eea;
+        }
+        .btn-secondary:hover {
+            background-color: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            margin: 80px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .stat-item h4 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .stat-item p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        footer p {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .footer-links {
+            margin-top: 20px;
+        }
+        .footer-links a {
+            color: #3498db;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 32px;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/categories">Categories</a></li>
+            <li><a href="/videos">Videos</a></li>
+            <li><a href="/info">About</a></li>
+            <li><a href="/login">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <h1>JPA Demo Application</h1>
+        <p>Video Management With Spring Boot & JPA</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Welcome to JPA Demo</h2>
+            <p>
+                This is a modern web application built with Spring Boot 3.5.7 and JPA/Hibernate.
+                The application provides a complete video management platform with authentication and user authorization.
+            </p>
+            <div class="cta-buttons">
+                <a href="/login" class="btn btn-primary">Login</a>
+                <a href="/register" class="btn btn-secondary">Register</a>
+                <a href="/info" class="btn btn-secondary">Learn More</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature-card">
+                <h3>User Management</h3>
+                <p>
+                    Register, login and manage your personal profile.
+                    Update information, profile picture and contact information easily.
+                </p>
+            </div>
+            <div class="feature-card">
+                <h3>Category Organization</h3>
+                <p>
+                    Create and manage categories to organize your videos.
+                    Admin can control all categories in the system.
+                </p>
+            </div>
+            <div class="feature-card">
+                <h3>Video Management</h3>
+                <p>
+                    Add, edit, delete videos in your categories.
+                    Each video has detailed information and view count tracking.
+                </p>
+            </div>
+            <div class="feature-card">
+                <h3>High Security</h3>
+                <p>
+                    Uses Spring Security with BCrypt encryption.
+                    Admin and User permissions control access rights.
+                </p>
+            </div>
+            <div class="feature-card">
+                <h3>RESTful API</h3>
+                <p>
+                    Provides HTTP RESTful endpoints for all features.
+                    Easy to integrate with other applications.
+                </p>
+            </div>
+            <div class="feature-card">
+                <h3>Powerful Database</h3>
+                <p>
+                    Supports MySQL 8.0+ and H2 (for testing).
+                    Hibernate ORM handles all database operations.
+                </p>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats">
+            <h2>Application Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4>100+</h4>
+                    <p>Users</p>
+                </div>
+                <div class="stat-item">
+                    <h4>50+</h4>
+                    <p>Categories</p>
+                </div>
+                <div class="stat-item">
+                    <h4>1000+</h4>
+                    <p>Videos</p>
+                </div>
+                <div class="stat-item">
+                    <h4>99.9%</h4>
+                    <p>Uptime</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 JPA Demo Application. All Rights Reserved.</p>
+        <p>Version 1.0.0 | Built with Spring Boot 3.5.7 & JPA/Hibernate</p>
+        <div class="footer-links">
+            <a href="/info">About</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+        </div>
+    </footer>
+</body>
+</html>
+

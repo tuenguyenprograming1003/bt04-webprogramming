@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sitemesh>
+    <!--
+         Sitemesh Configuration for JPA Demo Application
+         This file defines page decorators and how pages are decorated
+         Decorators wrap content pages with layout templates
+    -->
+
+    <!-- Default Decorator for Web Pages -->
+    <!-- Applies web.jsp decorator to all pages except those with specific mappings -->
+    <mapping>
+        <apply-to>/*</apply-to>
+        <exclude-pattern>/api/*</exclude-pattern>
+        <exclude-pattern>/auth/*</exclude-pattern>
+        <exclude-pattern>/uploads/*</exclude-pattern>
+        <exclude-pattern>*.js</exclude-pattern>
+        <exclude-pattern>*.css</exclude-pattern>
+        <exclude-pattern>*.png</exclude-pattern>
+        <exclude-pattern>*.jpg</exclude-pattern>
+        <exclude-pattern>*.gif</exclude-pattern>
+        <decorator>/WEB-INF/decorators/web.jsp</decorator>
+    </mapping>
+
+    <!-- Admin Decorator -->
+    <!-- Applies admin.jsp decorator to admin pages -->
+    <mapping>
+        <apply-to>/admin/*</apply-to>
+        <decorator>/WEB-INF/decorators/admin.jsp</decorator>
+    </mapping>
+
+    <!-- Login Decorator -->
+    <!-- Applies login.jsp decorator to login and register pages -->
+    <mapping>
+        <apply-to>/login</apply-to>
+        <apply-to>/register</apply-to>
+        <decorator>/WEB-INF/decorators/login.jsp</decorator>
+    </mapping>
+
+    <!-- API Endpoints - No Decoration -->
+    <!-- RESTful API endpoints should not be decorated -->
+    <mapping>
+        <apply-to>/api/*</apply-to>
+        <exclude></exclude>
+    </mapping>
+
+</sitemesh>
+
